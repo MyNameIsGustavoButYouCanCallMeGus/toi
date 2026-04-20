@@ -1,0 +1,563 @@
+    <!DOCTYPE html>
+    <html lang="kk">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:title" content="Рамазан & Раушан 💍">
+    <meta property="og:description" content="Үйлену тойына шақырамыз! 5 маусым 2026, 19:00">
+    <meta property="og:image" content="https://shaqirutoi.netlify.app/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://shaqirutoi.netlify.app/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Үйлену тойына шақыру</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Cormorant+Garamond:wght@400;600&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+    body {
+    margin: 0;
+    font-family: 'Noto Serif', serif;
+    background: linear-gradient(to bottom, #fdf6ec, #f5e6cc);
+    color: #2c2c2c;
+    text-align: center;
+    overflow-x: hidden;
+    }
+
+    .container {
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    }
+
+    /* ORNAMENTS */
+    .ornament {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-10%);
+    width: 100%;
+    opacity: 0;
+    filter: blur(10px);
+    transition: all 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ornament.left {
+    left: -100px;
+    }
+
+    .ornament.right {
+    right: -100px;
+    }
+
+    .ornament.show.left {
+    left: 10px;
+    opacity: 0.8;
+    filter: blur(0);
+    }
+
+    .ornament.show.right {
+    right: 10px;
+    opacity: 0.8;
+    filter: blur(0);
+    }
+
+    /* Smooth content animation */
+    .fade {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+    filter: blur(8px);
+    transition: all 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fade.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    }
+
+    .title {
+    font-family: 'Playfair Display', 'Noto Serif', serif;
+    font-size: 40px;
+    color: #8b0000;
+    margin-top: 40px;
+    }
+
+    .text {
+    font-size: 20px;
+    margin: 20px 0;
+    line-height: 1.8;
+    }
+
+    .names {
+    font-family: 'Cormorant Garamond', 'Noto Serif', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: #b8860b;
+    margin: 20px 0;
+    }
+
+    .block {
+    background: rgba(255,255,255,0.75);
+    border-radius: 25px;
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 520px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    }
+
+    .time {
+    font-family: 'Playfair Display', 'Noto Serif', serif;
+    font-size: 38px;
+    color: #8b0000;
+    }
+
+    .footer {
+    margin-top: 30px;
+    font-size: 22px;
+    color: #444;
+    }
+
+    .music-btn {
+    position: fixed;
+    right: 15px;
+    bottom: 20px;
+    z-index: 999;
+
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: none;
+
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    }
+
+    .music-btn:active {
+    transform: scale(0.92);
+    }
+
+    /* вращение иконки */
+    .music-btn.playing svg {
+    animation: spin 3s linear infinite;
+    }
+
+    @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+    }
+
+    .section {
+    max-width: 200px;
+    margin: auto;
+    background: linear-gradient(45deg, #b8860b, #d4af37);
+    border-radius: 24px;
+    padding: 10px;
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    }
+
+    form {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    filter: blur(10px);
+    transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    form.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    }
+
+    /* плавное появление поля супруга */
+    #spouse {
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(10px);
+    }
+
+    #spouse.show {
+    opacity: 1;
+    transform: translateY(0);
+    }
+
+
+    #loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(253, 246, 236, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s ease;
+    }
+
+    #loader.show {
+    opacity: 1;
+    pointer-events: all;
+    }
+
+    .loader-content {
+    text-align: center;
+    }
+
+    .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #d4af37;
+    border-top: 4px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: auto;
+    }
+
+    .loader-text {
+    margin-top: 15px;
+    font-size: 20px;
+    color: #8b0000;
+    font-family: 'Playfair Display', serif;
+    }
+
+    @keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+    }
+
+    select {
+    appearance: none;
+    -webkit-appearance: none;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    }
+
+    @media (max-width: 600px) {
+    .title {
+        font-size: 28px;
+    }
+
+    .text {
+        font-size: 16px;
+    }
+
+    .names {
+        font-size: 26px;
+    }
+
+    .time {
+        font-size: 28px;
+    }
+
+    .block {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    input, select {
+        font-size: 18px;
+        padding: 14px;
+    }
+    }
+
+    .calendar-title {
+    font-size: 28px;
+    font-family: 'Playfair Display', serif;
+    color: #b8860b;
+    letter-spacing: 2px;
+    }
+
+    .calendar-year {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #555;
+    }
+
+    .calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+    }
+
+    .day-name {
+    font-size: 14px;
+    color: #888;
+    }
+
+    .day {
+    padding: 8px;
+    font-size: 16px;
+    position: relative;
+    }
+
+    .heart {
+    border: 2px solid #b8860b;
+    border-radius: 50%;
+    color: #b8860b;
+    font-weight: bold;
+    }
+
+
+    
+    </style>
+    </head>
+
+    <body>
+
+    <!-- ORNAMENTS -->
+    <img src="flower.png" class="ornament left" id="ornLeft">
+    <img src="flower.png" class="ornament right" id="ornRight" style="transform: translateY(-50%) scaleX(-1);">
+
+    <div class="container">
+
+    <div class="title fade">Құрметті ағайын-туыс, құда-жекжат!</div>
+
+    <div class="block fade">
+        <div class="text">Сіздерді балаларымыздың</div>
+        <div class="names">Рамазан & Раушан</div>
+        <div class="text">шаңырақ көтеру тойына арналған ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!</div>
+    </div>
+
+    <div class="block fade">
+        <div class="text">Той салтанаты:</div>
+        <div class="text">19:00</div>
+        <div class="text">5 маусым 2026 жыл</div>
+        
+    </div>
+
+    <div class="block fade">
+        <div class="calendar-title">МАУСЫМ</div>
+        <div class="calendar-year">2026</div>
+      
+        <div class="calendar">
+          <div class="day-name">ДС</div>
+          <div class="day-name">СС</div>
+          <div class="day-name">СР</div>
+          <div class="day-name">БС</div>
+          <div class="day-name">ЖМ</div>
+          <div class="day-name">СБ</div>
+          <div class="day-name">ЖС</div>
+      
+                
+          <!-- дни -->
+          <div class="day">1</div>
+          <div class="day">2</div>
+          <div class="day">3</div>
+          <div class="day">4</div>
+          <div class="day heart">5</div>
+          <div class="day">6</div>
+          <div class="day">7</div>
+      
+          <div class="day">8</div>
+          <div class="day">9</div>
+          <div class="day">10</div>
+          <div class="day">11</div>
+          <div class="day">12</div>
+          <div class="day">13</div>
+          <div class="day">14</div>
+      
+          <div class="day">15</div>
+          <div class="day">16</div>
+          <div class="day">17</div>
+          <div class="day">18</div>
+          <div class="day">19</div>
+          <div class="day">20</div>
+          <div class="day">21</div>
+      
+          <div class="day">22</div>
+          <div class="day">23</div>
+          <div class="day">24</div>
+          <div class="day">25</div>
+          <div class="day">26</div>
+          <div class="day">27</div>
+          <div class="day">28</div>
+      
+          <div class="day">29</div>
+          <div class="day">30</div>
+        </div>
+      </div>
+
+    <div class="block fade">
+        <div class="text">Мекен-жайымыз:</div>
+        <div class="text">Хан Сарай мейрамханасы</div>
+        <div class="text">Тараз қаласы, Қаратай Тұрысов 13</div>
+        <a class="section" href="https://go.2gis.com/IiKtz" target="_blank">📍 Карта ашу</a>
+    </div>
+
+    <div class="block fade">
+        <div class="text">Ізгі тілекпен:</div>
+        <div class="names">Руслан Елнұр</div>
+    </div>
+
+    <div class="footer fade">Тойға келіңіздер, қуанышымызға ортақ болыңыздар!</div>
+
+    <button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+        <svg id="musicIcon" viewBox="0 0 24 24" width="26" height="26">
+          <path d="M9 18V5l12-2v13" 
+                stroke="white" 
+                stroke-width="2" 
+                fill="none" 
+                stroke-linecap="round" 
+                stroke-linejoin="round"/>
+          <circle cx="6" cy="18" r="3" fill="white"/>
+          <circle cx="18" cy="16" r="3" fill="white"/>
+        </svg>
+      </button>
+
+    <div class="block fade">
+        <div class="text">Тойға қатысуыңызды растаңыз</div>
+      
+        <form id="rsvpForm">
+          <input type="text" id="name" placeholder="Аты-жөні" required style="width:100%;padding:10px;margin:10px 0;border-radius:10px;border:1px solid #ccc;">
+      
+          <select id="attendance" onchange="checkOption()" required style="width:100%;padding:10px;margin:10px 0;border-radius:10px;">
+            <option value="">Таңдаңыз</option>
+            <option value="yes">Иә, келемін</option>
+            <option value="couple">Жұбайыммен келемін</option>
+            <option value="no">Өкінішке орай келе алмаймын</option>
+          </select>
+      
+          <input type="text" id="spouse" placeholder="Жұбайының аты-жөні" style="width:100%;padding:10px;margin:10px 0;border-radius:10px;border:1px solid #ccc;display:none;">
+      
+          <button type="submit" class="section">Жіберу</button>
+        </form>
+      </div>
+
+    </div>
+
+    <audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+    function playMusic() {
+    document.getElementById('music').play();
+    }
+
+    const elements = document.querySelectorAll('.fade');
+
+    const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        document.getElementById('ornLeft').classList.add('show');
+        document.getElementById('ornRight').classList.add('show');
+        }
+    });
+    }, { threshold: 0.2 });
+
+    elements.forEach(el => observer.observe(el));
+
+
+
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZha3_Y9zW1g8GDlQAYqY3rAzecREM-8n5qCClIbualxgBGjQOmieGuP8_BfUb0nP6Uw/exec";
+
+    document.getElementById('rsvpForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        const loader = document.getElementById('loader');
+        loader.classList.add('show');
+
+        const data = {
+            name: document.getElementById('name').value,
+            attendance: document.getElementById('attendance').value,
+            spouse: document.getElementById('spouse').value
+        };
+
+        // защита от зависания
+        const failSafe = setTimeout(() => {
+            loader.classList.remove('show');
+        }, 5000);
+
+        try {
+            await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+            });
+
+            setTimeout(() => {
+            clearTimeout(failSafe);
+            loader.classList.remove('show');
+            alert("Жауабыңыз сақталды ❤️");
+            document.getElementById('rsvpForm').reset();
+            }, 1200);
+
+        } catch (error) {
+            clearTimeout(failSafe);
+            loader.classList.remove('show');
+            alert("Қате орын алды 😢");
+        }
+    });
+
+    function checkOption() {
+        const select = document.getElementById('attendance').value;
+        const spouseField = document.getElementById('spouse');
+
+        if (select === 'couple') {
+            spouseField.style.display = 'block';
+            setTimeout(() => spouseField.classList.add('show'), 10);
+            spouseField.required = true;
+        } else {
+            spouseField.classList.remove('show');
+            setTimeout(() => spouseField.style.display = 'none', 300);
+            spouseField.required = false;
+        }
+    }
+
+    const form = document.querySelector('form');
+    observer.observe(form);
+
+    const observer2 = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        }
+    });
+    }, { threshold: 0.3 });
+
+    observer2.observe(form);
+
+    function toggleMusic() {
+    const music = document.getElementById('music');
+    const btn = document.getElementById('musicBtn');
+
+    if (music.paused) {
+        music.play();
+        btn.classList.add('playing');
+    } else {
+        music.pause();
+        btn.classList.remove('playing');
+    }
+    }
+    </script>
+
+    <div id="loader">
+        <div class="loader-content">
+        <div class="spinner"></div>
+        <div class="loader-text">Жауабыңыз сақталуда...</div>
+        </div>
+    </div>
+    </body>
+    </html>
